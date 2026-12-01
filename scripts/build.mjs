@@ -34,7 +34,8 @@ function pickIcon(codes, mm) {
     if (mm >= 10) return 'heavy';
     if (mm >= 1) {
         const wet = codes.filter(c => /rain|sleet|snow/.test(c));
-        return wet.filter(c => c.includes('showers')).length * 2 >= wet.length && wet.length ? 'shower' : 'rain';
+        // không có mã mưa nào (mưa rơi ban đêm) → mưa rào, GIỐNG pickKind (trước đây ra 'rain' → icon mưa mà chữ "Mưa rào nhẹ", 18/850 ngày 1/12)
+        return wet.filter(c => c.includes('showers')).length * 2 >= wet.length ? 'shower' : 'rain';
     }
     const n = { sun: 0, pcloud: 0, cloud: 0, fog: 0 };
     codes.forEach(c => n[sky(c)]++);
@@ -57,13 +58,17 @@ function pickKind(codes, mm) {
         const lvl = mm >= 10 ? 'h' : mm >= 5 ? '' : 'l';
         return lvl + (showers ? 'shower' : 'rain');
     }
-    const n = { clear: 0, fair: 0, pcloud: 0, cloud: 0, fog: 0 };
+    // đếm theo NHÓM như pickIcon (trời quang + ít mây = nắng) rồi mới tách quang / ít mây — trước đây đếm riêng nên ngày
+    // 5 giờ quang + 4 giờ ít mây + 6 giờ nhiều mây ra "Nhiều mây" trong khi icon ngày là mặt trời (8/850 ngày 1/12)
+    const n = { sun: 0, pcloud: 0, cloud: 0, fog: 0 };
+    let clear = 0, fair = 0;
     for (const x of c) {
-        if (x === 'clearsky') n.clear++; else if (x === 'fair') n.fair++; else if (x === 'partlycloudy') n.pcloud++;
+        if (x === 'clearsky') { n.sun++; clear++; } else if (x === 'fair') { n.sun++; fair++; } else if (x === 'partlycloudy') n.pcloud++;
         else if (x === 'fog') n.fog++; else n.cloud++;
     }
-    // bằng nhau → nghiêng về nhiều mây hơn
-    return ['cloud', 'pcloud', 'fair', 'clear', 'fog'].reduce((a, k) => (n[k] > n[a] ? k : a), 'cloud');
+    // bằng nhau → nghiêng về nhiều mây hơn (cùng thứ tự pickIcon)
+    const g = ['cloud', 'pcloud', 'sun', 'fog'].reduce((a, k) => (n[k] > n[a] ? k : a), 'cloud');
+    return g === 'sun' ? (clear > fair ? 'clear' : 'fair') : g;
 }
 // 1 mã symbol_code (1 giờ / mốc "hiện tại") → loại hình: đọc thẳng từ mã (nhẹ / to theo tiền tố light / heavy), không qua lượng mưa
 function kindOf(sym) {
@@ -83,13 +88,14 @@ function daily(json) {
     let last1h = -Infinity;
     for (const x of json.properties.timeseries) {
         const t = Date.parse(x.time), k = vnDate(t), h = vnHour(t), I = x.data.instant.details;
-        const d = days[k] ||= { mn: Infinity, mx: -Infinity, mm: 0, hours: 0, codes: [], hum: [], wind: -1, dir: 0, feel: -Infinity, uv: 0 };
+        const d = days[k] ||= { mn: Infinity, mx: -Infinity, mm: 0, hours: 0, codes: [], hum: [], wind: -1, dir: 0, feel: -Infinity, uv: null };
         const T = I.air_temperature;
         d.mn = Math.min(d.mn, T); d.mx = Math.max(d.mx, T);
         if (h >= 6 && h <= 18 && I.relative_humidity != null) d.hum.push(I.relative_humidity);
         if (I.wind_speed != null && I.wind_speed > d.wind) { d.wind = I.wind_speed; d.dir = I.wind_from_direction || 0; }
         if (I.apparent_air_temperature != null) d.feel = Math.max(d.feel, I.apparent_air_temperature);
-        if (I.ultraviolet_index_clear_sky != null) d.uv = Math.max(d.uv, I.ultraviolet_index_clear_sky);
+        // MET chỉ có UV ~2,5 ngày đầu → ngày sau để null (trước đây ghi 0 → app hiện "UV 0 · Thấp" cho ngày 4–10)
+        if (I.ultraviolet_index_clear_sky != null) d.uv = Math.max(d.uv ?? 0, I.ultraviolet_index_clear_sky);
         const n1 = x.data.next_1_hours, n6 = x.data.next_6_hours;
         if (n6) {
             const { air_temperature_min: a, air_temperature_max: b } = n6.details;
@@ -110,7 +116,7 @@ function daily(json) {
         if (!d.codes.length && d.hours < FULL_DAY_HOURS) continue;
         const hum = d.hum.length ? Math.round(d.hum.reduce((a, b) => a + b, 0) / d.hum.length) : null;
         out[k] = [pickIcon(d.codes, d.mm), Math.round(d.mn), Math.round(d.mx), round1(d.mm), pickKind(d.codes, d.mm),
-            hum, d.wind < 0 ? null : kmh(d.wind), Math.round(d.dir), d.feel === -Infinity ? null : Math.round(d.feel), round1(d.uv), d.hours];
+            hum, d.wind < 0 ? null : kmh(d.wind), Math.round(d.dir), d.feel === -Infinity ? null : Math.round(d.feel), d.uv == null ? null : round1(d.uv), d.hours];
     }
     // "hiện tại" = mốc giờ đầu của bản tin (MET bắt đầu từ giờ đang diễn ra): giờ, nhiệt độ, cảm giác, ẩm, gió, hướng, loại hình
     const x0 = json.properties.timeseries[0], I0 = x0.data.instant.details, s0 = (x0.data.next_1_hours || x0.data.next_6_hours || {}).summary;
