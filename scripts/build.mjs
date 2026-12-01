@@ -88,14 +88,19 @@ function daily(json) {
     let last1h = -Infinity;
     for (const x of json.properties.timeseries) {
         const t = Date.parse(x.time), k = vnDate(t), h = vnHour(t), I = x.data.instant.details;
-        const d = days[k] ||= { mn: Infinity, mx: -Infinity, mm: 0, hours: 0, codes: [], hum: [], wind: -1, dir: 0, feel: -Infinity, uv: null };
+        const d = days[k] ||= { mn: Infinity, mx: -Infinity, mm: 0, hours: 0, codes: [], hum: [], wind: -1, dir: 0, feel: -Infinity, uv: null, noon: false };
         const T = I.air_temperature;
         d.mn = Math.min(d.mn, T); d.mx = Math.max(d.mx, T);
         if (h >= 6 && h <= 18 && I.relative_humidity != null) d.hum.push(I.relative_humidity);
         if (I.wind_speed != null && I.wind_speed > d.wind) { d.wind = I.wind_speed; d.dir = I.wind_from_direction || 0; }
         if (I.apparent_air_temperature != null) d.feel = Math.max(d.feel, I.apparent_air_temperature);
-        // MET chỉ có UV ~2,5 ngày đầu → ngày sau để null (trước đây ghi 0 → app hiện "UV 0 · Thấp" cho ngày 4–10)
-        if (I.ultraviolet_index_clear_sky != null) d.uv = Math.max(d.uv ?? 0, I.ultraviolet_index_clear_sky);
+        // MET chỉ có UV trong ~62 giờ dự báo theo giờ → ngày bị cắt trước 12:00 giờ VN (đỉnh UV) ghi null, không ghi số thấp sai
+        // (vd lượt 19:17 cắt ngày thứ 4 lúc ~09:00 → UV ~2 trong khi trưa ~9; user 2026-12-01). Hôm nay qua trưa: phần ghép với
+        // lượt trước giữ số cao nhất đã thấy.
+        if (I.ultraviolet_index_clear_sky != null) {
+            d.uv = Math.max(d.uv ?? 0, I.ultraviolet_index_clear_sky);
+            if (h === 12) d.noon = true;
+        }
         const n1 = x.data.next_1_hours, n6 = x.data.next_6_hours;
         if (n6) {
             const { air_temperature_min: a, air_temperature_max: b } = n6.details;
@@ -116,7 +121,7 @@ function daily(json) {
         if (!d.codes.length && d.hours < FULL_DAY_HOURS) continue;
         const hum = d.hum.length ? Math.round(d.hum.reduce((a, b) => a + b, 0) / d.hum.length) : null;
         out[k] = [pickIcon(d.codes, d.mm), Math.round(d.mn), Math.round(d.mx), round1(d.mm), pickKind(d.codes, d.mm),
-            hum, d.wind < 0 ? null : kmh(d.wind), Math.round(d.dir), d.feel === -Infinity ? null : Math.round(d.feel), d.uv == null ? null : round1(d.uv), d.hours];
+            hum, d.wind < 0 ? null : kmh(d.wind), Math.round(d.dir), d.feel === -Infinity ? null : Math.round(d.feel), d.uv == null || !d.noon ? null : round1(d.uv), d.hours];
     }
     // "hiện tại" = mốc giờ đầu của bản tin (MET bắt đầu từ giờ đang diễn ra): giờ, nhiệt độ, cảm giác, ẩm, gió, hướng, loại hình
     const x0 = json.properties.timeseries[0], I0 = x0.data.instant.details, s0 = (x0.data.next_1_hours || x0.data.next_6_hours || {}).summary;
