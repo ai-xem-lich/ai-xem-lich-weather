@@ -128,14 +128,20 @@ function daily(json) {
     const now = { t: x0.time, temp: Math.round(I0.air_temperature), feel: I0.apparent_air_temperature == null ? null : Math.round(I0.apparent_air_temperature),
         hum: Math.round(I0.relative_humidity), wind: kmh(I0.wind_speed || 0), dir: Math.round(I0.wind_from_direction || 0), kind: s0 ? kindOf(s0.symbol_code) : null };
     // bảng 24 GIỜ TỚI (user 2026-11-18, phương án B): app tự lấy đúng giờ hiện tại + dải theo giờ trong popup.
-    // h = { t: giờ đầu (ISO), T: nhiệt độ, F: cảm giác, K: loại hình (chỉ số KIND_ORDER, +20 = ban đêm), P: mưa mm/giờ }
+    // h = { t: giờ đầu (ISO), T: nhiệt độ, F: cảm giác, K: loại hình (chỉ số KIND_ORDER, +20 = ban đêm), P: mưa mm/giờ,
+    //       H: độ ẩm %, W: gió km/h, D: hướng gió °, U: UV (null nếu MET không có) — 4 dãy sau thêm 2026-12-02 để popup hôm nay
+    //       hiện số THEO GIỜ đang chọn (user) }
     const H = json.properties.timeseries.filter(x => x.data.next_1_hours).slice(0, 24);
     const hourly = H.length ? {
         t: H[0].time,
         T: H.map(x => Math.round(x.data.instant.details.air_temperature)),
         F: H.map(x => Math.round(x.data.instant.details.apparent_air_temperature ?? x.data.instant.details.air_temperature)),
         K: H.map(x => { const c = x.data.next_1_hours.summary.symbol_code; return KIND_ORDER.indexOf(kindOf(c)) + (/_night$/.test(c) ? 20 : 0); }),
-        P: H.map(x => round1(x.data.next_1_hours.details.precipitation_amount || 0))
+        P: H.map(x => round1(x.data.next_1_hours.details.precipitation_amount || 0)),
+        H: H.map(x => x.data.instant.details.relative_humidity == null ? null : Math.round(x.data.instant.details.relative_humidity)),
+        W: H.map(x => x.data.instant.details.wind_speed == null ? null : kmh(x.data.instant.details.wind_speed)),
+        D: H.map(x => Math.round(x.data.instant.details.wind_from_direction || 0)),
+        U: H.map(x => x.data.instant.details.ultraviolet_index_clear_sky == null ? null : round1(x.data.instant.details.ultraviolet_index_clear_sky))
     } : null;
     return { days: out, now, hourly };
 }
