@@ -70,12 +70,17 @@ function pickKind(codes, mm) {
     const g = ['cloud', 'pcloud', 'sun', 'fog'].reduce((a, k) => (n[k] > n[a] ? k : a), 'cloud');
     return g === 'sun' ? (clear > fair ? 'clear' : 'fair') : g;
 }
-// 1 mã symbol_code (1 giờ / mốc "hiện tại") → loại hình: đọc thẳng từ mã (nhẹ / to theo tiền tố light / heavy), không qua lượng mưa
-function kindOf(sym) {
+// 1 mã symbol_code (1 giờ / mốc "hiện tại") → loại hình. Mưa: mức nhỏ / vừa / to theo LƯỢNG MƯA 1 GIỜ (mm) nếu có — cấp cường độ
+// thông dụng (AMS/WMO): < 2,5 nhỏ · 2,5–7,6 vừa · > 7,6 to (user 2026-12-03: MET ghi "heavyrain" cho 1,7 mm/giờ ở TP.HCM → app hiện
+// "Mưa to" trong khi trời nắng). Không có lượng mưa → đọc tiền tố light / heavy của mã như trước.
+function kindOf(sym, mm) {
     const c = base(sym);
     if (/snow|sleet/.test(c)) return 'snow';
     if (c.includes('thunder')) return c.includes('showers') ? 'tshower' : 'train';
-    if (c.includes('rain')) return (c.startsWith('light') ? 'l' : c.startsWith('heavy') ? 'h' : '') + (c.includes('showers') ? 'shower' : 'rain');
+    if (c.includes('rain')) {
+        const lv = typeof mm === 'number' ? (mm < 2.5 ? 'l' : mm <= 7.6 ? '' : 'h') : (c.startsWith('light') ? 'l' : c.startsWith('heavy') ? 'h' : '');
+        return lv + (c.includes('showers') ? 'shower' : 'rain');
+    }
     return { clearsky: 'clear', fair: 'fair', partlycloudy: 'pcloud', fog: 'fog' }[c] || 'cloud';
 }
 const kmh = ms => Math.round(ms * 3.6);
@@ -126,7 +131,7 @@ function daily(json) {
     // "hiện tại" = mốc giờ đầu của bản tin (MET bắt đầu từ giờ đang diễn ra): giờ, nhiệt độ, cảm giác, ẩm, gió, hướng, loại hình
     const x0 = json.properties.timeseries[0], I0 = x0.data.instant.details, s0 = (x0.data.next_1_hours || x0.data.next_6_hours || {}).summary;
     const now = { t: x0.time, temp: Math.round(I0.air_temperature), feel: I0.apparent_air_temperature == null ? null : Math.round(I0.apparent_air_temperature),
-        hum: Math.round(I0.relative_humidity), wind: kmh(I0.wind_speed || 0), dir: Math.round(I0.wind_from_direction || 0), kind: s0 ? kindOf(s0.symbol_code) : null };
+        hum: Math.round(I0.relative_humidity), wind: kmh(I0.wind_speed || 0), dir: Math.round(I0.wind_from_direction || 0), kind: s0 ? kindOf(s0.symbol_code, x0.data.next_1_hours ? x0.data.next_1_hours.details.precipitation_amount : undefined) : null };
     // bảng 24 GIỜ TỚI (user 2026-11-18, phương án B): app tự lấy đúng giờ hiện tại + dải theo giờ trong popup.
     // h = { t: giờ đầu (ISO), T: nhiệt độ, F: cảm giác, K: loại hình (chỉ số KIND_ORDER, +20 = ban đêm), P: mưa mm/giờ,
     //       H: độ ẩm %, W: gió km/h, D: hướng gió °, U: UV (null nếu MET không có) — 4 dãy sau thêm 2026-12-02 để popup hôm nay
@@ -136,7 +141,7 @@ function daily(json) {
         t: H[0].time,
         T: H.map(x => Math.round(x.data.instant.details.air_temperature)),
         F: H.map(x => Math.round(x.data.instant.details.apparent_air_temperature ?? x.data.instant.details.air_temperature)),
-        K: H.map(x => { const c = x.data.next_1_hours.summary.symbol_code; return KIND_ORDER.indexOf(kindOf(c)) + (/_night$/.test(c) ? 20 : 0); }),
+        K: H.map(x => { const c = x.data.next_1_hours.summary.symbol_code; return KIND_ORDER.indexOf(kindOf(c, x.data.next_1_hours.details.precipitation_amount)) + (/_night$/.test(c) ? 20 : 0); }),
         P: H.map(x => round1(x.data.next_1_hours.details.precipitation_amount || 0)),
         H: H.map(x => x.data.instant.details.relative_humidity == null ? null : Math.round(x.data.instant.details.relative_humidity)),
         W: H.map(x => x.data.instant.details.wind_speed == null ? null : kmh(x.data.instant.details.wind_speed)),
