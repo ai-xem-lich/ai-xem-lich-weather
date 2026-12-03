@@ -22,3 +22,13 @@ Icon: `sun` `pcloud` `cloud` `fog` `shower` `rain` `heavy` (≥ 10 mm) `thunder`
 Danh sách tỉnh/khu vực + toạ độ: `points.json` (sinh bằng `node scripts/make-points.mjs`).
 
 Mã nguồn: MIT.
+
+## Điểm theo quận/huyện cũ (8 thành phố, 2026-12-03)
+
+TP.HCM (cũ), Bình Dương (cũ), Bà Rịa – Vũng Tàu (cũ), Hà Nội, Đà Nẵng (cũ), Hải Phòng (cũ), Cần Thơ (cũ), Huế: mỗi quận/huyện cũ 1 điểm dự báo
+(110 quận/huyện → 99 điểm mới trong `subs.json`, 11 dùng lại điểm có sẵn). App chọn và hiển thị theo **phường/xã mới** (431 đơn vị,
+Nghị quyết UBTVQH15 tháng 6/2025).
+
+- `data/wards-src.json` — phường/xã mới theo quận/huyện cũ (sửa tay khi có thay đổi hành chính)
+- `node scripts/geo-wards.mjs` — tọa độ từng phường/xã qua OpenStreetMap Nominatim → `data/wards-geo.json` (1,2 s/lần; chạy lại chỉ lấy đơn vị còn thiếu)
+- `node scripts/make-subs.mjs` — sinh `subs.json` (build.mjs đọc) + `../calendar/www/js/wx-places.js` (app)

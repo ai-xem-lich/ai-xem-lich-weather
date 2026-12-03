@@ -176,7 +176,10 @@ const now = Date.now(), today = vnDate(now);
 const areas = {}, stat = { 200: 0, 304: 0, err: 0 };
 const t0 = Date.now();
 // 63 khu vực + điểm du lịch có toạ độ riêng (points.json dests[].lat) — cùng 1 vòng, cùng khoá trong areas
-const targets = [...points.provinces.flatMap(p => p.areas), ...(points.dests || []).filter(d => d.lat != null)];
+// + điểm QUẬN/HUYỆN CŨ của 8 thành phố (subs.json, sinh bởi make-subs.mjs; user 2026-12-03)
+const subsF = new URL('../subs.json', import.meta.url);
+const subs = fs.existsSync(subsF) ? JSON.parse(fs.readFileSync(subsF, 'utf8')) : [];
+const targets = [...points.provinces.flatMap(p => p.areas), ...(points.dests || []).filter(d => d.lat != null), ...subs];
 for (const a of targets) {
     const old = prevDays(a.id);
     let days, ok = prev?.areas?.[a.id]?.t, nowBlk = prev?.areas?.[a.id]?.n || null, hrBlk = prev?.areas?.[a.id]?.h || null;

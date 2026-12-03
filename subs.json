@@ -1,0 +1,695 @@
+[
+ {
+  "id": "hcm-quan-3",
+  "name": "Quận 3",
+  "area": "tp-ho-chi-minh",
+  "lat": 10.7794,
+  "lon": 106.6822
+ },
+ {
+  "id": "hcm-quan-4",
+  "name": "Quận 4",
+  "area": "tp-ho-chi-minh",
+  "lat": 10.7587,
+  "lon": 106.7027
+ },
+ {
+  "id": "hcm-quan-5",
+  "name": "Quận 5",
+  "area": "tp-ho-chi-minh",
+  "lat": 10.7549,
+  "lon": 106.6704
+ },
+ {
+  "id": "hcm-quan-6",
+  "name": "Quận 6",
+  "area": "tp-ho-chi-minh",
+  "lat": 10.7462,
+  "lon": 106.6375
+ },
+ {
+  "id": "hcm-quan-7",
+  "name": "Quận 7",
+  "area": "tp-ho-chi-minh",
+  "lat": 10.7373,
+  "lon": 106.7227
+ },
+ {
+  "id": "hcm-quan-8",
+  "name": "Quận 8",
+  "area": "tp-ho-chi-minh",
+  "lat": 10.7323,
+  "lon": 106.6478
+ },
+ {
+  "id": "hcm-quan-10",
+  "name": "Quận 10",
+  "area": "tp-ho-chi-minh",
+  "lat": 10.7711,
+  "lon": 106.669
+ },
+ {
+  "id": "hcm-quan-11",
+  "name": "Quận 11",
+  "area": "tp-ho-chi-minh",
+  "lat": 10.7639,
+  "lon": 106.647
+ },
+ {
+  "id": "hcm-quan-12",
+  "name": "Quận 12",
+  "area": "tp-ho-chi-minh",
+  "lat": 10.862,
+  "lon": 106.6479
+ },
+ {
+  "id": "hcm-binh-tan",
+  "name": "Bình Tân",
+  "area": "tp-ho-chi-minh",
+  "lat": 10.7937,
+  "lon": 106.5898
+ },
+ {
+  "id": "hcm-binh-thanh",
+  "name": "Bình Thạnh",
+  "area": "tp-ho-chi-minh",
+  "lat": 10.8112,
+  "lon": 106.7034
+ },
+ {
+  "id": "hcm-go-vap",
+  "name": "Gò Vấp",
+  "area": "tp-ho-chi-minh",
+  "lat": 10.8384,
+  "lon": 106.6753
+ },
+ {
+  "id": "hcm-phu-nhuan",
+  "name": "Phú Nhuận",
+  "area": "tp-ho-chi-minh",
+  "lat": 10.7954,
+  "lon": 106.6755
+ },
+ {
+  "id": "hcm-tan-binh",
+  "name": "Tân Bình",
+  "area": "tp-ho-chi-minh",
+  "lat": 10.7995,
+  "lon": 106.6413
+ },
+ {
+  "id": "hcm-tan-phu",
+  "name": "Tân Phú",
+  "area": "tp-ho-chi-minh",
+  "lat": 10.7762,
+  "lon": 106.6384
+ },
+ {
+  "id": "hcm-thu-duc",
+  "name": "Thủ Đức",
+  "area": "tp-ho-chi-minh",
+  "lat": 10.8506,
+  "lon": 106.7585
+ },
+ {
+  "id": "hcm-binh-chanh",
+  "name": "Bình Chánh",
+  "area": "tp-ho-chi-minh",
+  "lat": 10.6639,
+  "lon": 106.5703
+ },
+ {
+  "id": "hcm-cu-chi",
+  "name": "Củ Chi",
+  "area": "tp-ho-chi-minh",
+  "lat": 10.9618,
+  "lon": 106.5335
+ },
+ {
+  "id": "hcm-hoc-mon",
+  "name": "Hóc Môn",
+  "area": "tp-ho-chi-minh",
+  "lat": 10.886,
+  "lon": 106.5927
+ },
+ {
+  "id": "hcm-nha-be",
+  "name": "Nhà Bè",
+  "area": "tp-ho-chi-minh",
+  "lat": 10.6953,
+  "lon": 106.7149
+ },
+ {
+  "id": "hcm-can-gio",
+  "name": "Cần Giờ",
+  "area": "tp-ho-chi-minh",
+  "lat": 10.4453,
+  "lon": 106.8982
+ },
+ {
+  "id": "bd-thuan-an",
+  "name": "Thuận An",
+  "area": "binh-duong",
+  "lat": 10.9464,
+  "lon": 106.6916
+ },
+ {
+  "id": "bd-di-an",
+  "name": "Dĩ An",
+  "area": "binh-duong",
+  "lat": 10.908,
+  "lon": 106.759
+ },
+ {
+  "id": "bd-tan-uyen",
+  "name": "Tân Uyên",
+  "area": "binh-duong",
+  "lat": 11.0601,
+  "lon": 106.7975
+ },
+ {
+  "id": "bd-ben-cat",
+  "name": "Bến Cát",
+  "area": "binh-duong",
+  "lat": 11.1514,
+  "lon": 106.5987
+ },
+ {
+  "id": "bd-bac-tan-uyen",
+  "name": "Bắc Tân Uyên",
+  "area": "binh-duong",
+  "lat": 11.1711,
+  "lon": 106.8635
+ },
+ {
+  "id": "bd-phu-giao",
+  "name": "Phú Giáo",
+  "area": "binh-duong",
+  "lat": 11.3071,
+  "lon": 106.8608
+ },
+ {
+  "id": "bd-bau-bang",
+  "name": "Bàu Bàng",
+  "area": "binh-duong",
+  "lat": 11.2735,
+  "lon": 106.6057
+ },
+ {
+  "id": "bd-dau-tieng",
+  "name": "Dầu Tiếng",
+  "area": "binh-duong",
+  "lat": 11.3308,
+  "lon": 106.403
+ },
+ {
+  "id": "brvt-ba-ria",
+  "name": "Bà Rịa",
+  "area": "ba-ria-vung-tau",
+  "lat": 10.4933,
+  "lon": 107.1789
+ },
+ {
+  "id": "brvt-phu-my",
+  "name": "Phú Mỹ",
+  "area": "ba-ria-vung-tau",
+  "lat": 10.6235,
+  "lon": 107.0546
+ },
+ {
+  "id": "brvt-long-dien",
+  "name": "Long Điền",
+  "area": "ba-ria-vung-tau",
+  "lat": 10.4851,
+  "lon": 107.2119
+ },
+ {
+  "id": "brvt-chau-duc",
+  "name": "Châu Đức",
+  "area": "ba-ria-vung-tau",
+  "lat": 10.7278,
+  "lon": 107.2134
+ },
+ {
+  "id": "brvt-xuyen-moc",
+  "name": "Xuyên Mộc",
+  "area": "ba-ria-vung-tau",
+  "lat": 10.5498,
+  "lon": 107.4598
+ },
+ {
+  "id": "hn-ba-dinh",
+  "name": "Ba Đình",
+  "area": "ha-noi",
+  "lat": 21.0395,
+  "lon": 105.8364
+ },
+ {
+  "id": "hn-hai-ba-trung",
+  "name": "Hai Bà Trưng",
+  "area": "ha-noi",
+  "lat": 21.0149,
+  "lon": 105.8521
+ },
+ {
+  "id": "hn-dong-da",
+  "name": "Đống Đa",
+  "area": "ha-noi",
+  "lat": 21.0107,
+  "lon": 105.8182
+ },
+ {
+  "id": "hn-tay-ho",
+  "name": "Tây Hồ",
+  "area": "ha-noi",
+  "lat": 21.0628,
+  "lon": 105.8185
+ },
+ {
+  "id": "hn-long-bien",
+  "name": "Long Biên",
+  "area": "ha-noi",
+  "lat": 21.0232,
+  "lon": 105.8985
+ },
+ {
+  "id": "hn-cau-giay",
+  "name": "Cầu Giấy",
+  "area": "ha-noi",
+  "lat": 21.0287,
+  "lon": 105.7866
+ },
+ {
+  "id": "hn-hoang-mai",
+  "name": "Hoàng Mai",
+  "area": "ha-noi",
+  "lat": 20.9741,
+  "lon": 105.8621
+ },
+ {
+  "id": "hn-thanh-xuan",
+  "name": "Thanh Xuân",
+  "area": "ha-noi",
+  "lat": 20.9984,
+  "lon": 105.8042
+ },
+ {
+  "id": "hn-bac-tu-liem",
+  "name": "Bắc Từ Liêm",
+  "area": "ha-noi",
+  "lat": 21.071,
+  "lon": 105.7715
+ },
+ {
+  "id": "hn-nam-tu-liem",
+  "name": "Nam Từ Liêm",
+  "area": "ha-noi",
+  "lat": 21.0116,
+  "lon": 105.7598
+ },
+ {
+  "id": "hn-ha-dong",
+  "name": "Hà Đông",
+  "area": "ha-noi",
+  "lat": 20.9733,
+  "lon": 105.7788
+ },
+ {
+  "id": "hn-son-tay",
+  "name": "Sơn Tây",
+  "area": "ha-noi",
+  "lat": 21.1427,
+  "lon": 105.487
+ },
+ {
+  "id": "hn-thanh-tri",
+  "name": "Thanh Trì",
+  "area": "ha-noi",
+  "lat": 20.9395,
+  "lon": 105.8613
+ },
+ {
+  "id": "hn-gia-lam",
+  "name": "Gia Lâm",
+  "area": "ha-noi",
+  "lat": 21.0024,
+  "lon": 105.9516
+ },
+ {
+  "id": "hn-dong-anh",
+  "name": "Đông Anh",
+  "area": "ha-noi",
+  "lat": 21.1105,
+  "lon": 105.8758
+ },
+ {
+  "id": "hn-soc-son",
+  "name": "Sóc Sơn",
+  "area": "ha-noi",
+  "lat": 21.2453,
+  "lon": 105.8498
+ },
+ {
+  "id": "hn-me-linh",
+  "name": "Mê Linh",
+  "area": "ha-noi",
+  "lat": 21.1472,
+  "lon": 105.7346
+ },
+ {
+  "id": "hn-dan-phuong",
+  "name": "Đan Phượng",
+  "area": "ha-noi",
+  "lat": 21.0945,
+  "lon": 105.6686
+ },
+ {
+  "id": "hn-hoai-duc",
+  "name": "Hoài Đức",
+  "area": "ha-noi",
+  "lat": 21.063,
+  "lon": 105.7061
+ },
+ {
+  "id": "hn-phuc-tho",
+  "name": "Phúc Thọ",
+  "area": "ha-noi",
+  "lat": 21.1074,
+  "lon": 105.5462
+ },
+ {
+  "id": "hn-ba-vi",
+  "name": "Ba Vì",
+  "area": "ha-noi",
+  "lat": 21.0608,
+  "lon": 105.338
+ },
+ {
+  "id": "hn-thach-that",
+  "name": "Thạch Thất",
+  "area": "ha-noi",
+  "lat": 21.0665,
+  "lon": 105.5619
+ },
+ {
+  "id": "hn-quoc-oai",
+  "name": "Quốc Oai",
+  "area": "ha-noi",
+  "lat": 21.0082,
+  "lon": 105.6472
+ },
+ {
+  "id": "hn-chuong-my",
+  "name": "Chương Mỹ",
+  "area": "ha-noi",
+  "lat": 20.9231,
+  "lon": 105.7037
+ },
+ {
+  "id": "hn-thanh-oai",
+  "name": "Thanh Oai",
+  "area": "ha-noi",
+  "lat": 20.8441,
+  "lon": 105.7677
+ },
+ {
+  "id": "hn-thuong-tin",
+  "name": "Thường Tín",
+  "area": "ha-noi",
+  "lat": 20.8701,
+  "lon": 105.8447
+ },
+ {
+  "id": "hn-phu-xuyen",
+  "name": "Phú Xuyên",
+  "area": "ha-noi",
+  "lat": 20.7633,
+  "lon": 105.9227
+ },
+ {
+  "id": "hn-ung-hoa",
+  "name": "Ứng Hòa",
+  "area": "ha-noi",
+  "lat": 20.6924,
+  "lon": 105.8405
+ },
+ {
+  "id": "hn-my-duc",
+  "name": "Mỹ Đức",
+  "area": "ha-noi",
+  "lat": 20.6539,
+  "lon": 105.6974
+ },
+ {
+  "id": "dn-thanh-khe",
+  "name": "Thanh Khê",
+  "area": "da-nang",
+  "lat": 16.0684,
+  "lon": 108.1966
+ },
+ {
+  "id": "dn-son-tra",
+  "name": "Sơn Trà",
+  "area": "da-nang",
+  "lat": 16.1022,
+  "lon": 108.2486
+ },
+ {
+  "id": "dn-ngu-hanh-son",
+  "name": "Ngũ Hành Sơn",
+  "area": "da-nang",
+  "lat": 16.0108,
+  "lon": 108.2532
+ },
+ {
+  "id": "dn-lien-chieu",
+  "name": "Liên Chiểu",
+  "area": "da-nang",
+  "lat": 16.0767,
+  "lon": 108.1392
+ },
+ {
+  "id": "dn-cam-le",
+  "name": "Cẩm Lệ",
+  "area": "da-nang",
+  "lat": 16.0153,
+  "lon": 108.2013
+ },
+ {
+  "id": "dn-hoa-vang",
+  "name": "Hòa Vang",
+  "area": "da-nang",
+  "lat": 15.9704,
+  "lon": 108.0283
+ },
+ {
+  "id": "hp-hong-bang",
+  "name": "Hồng Bàng",
+  "area": "hai-phong",
+  "lat": 20.8674,
+  "lon": 106.6551
+ },
+ {
+  "id": "hp-ngo-quyen",
+  "name": "Ngô Quyền",
+  "area": "hai-phong",
+  "lat": 20.8642,
+  "lon": 106.7013
+ },
+ {
+  "id": "hp-hai-an",
+  "name": "Hải An",
+  "area": "hai-phong",
+  "lat": 20.8298,
+  "lon": 106.7221
+ },
+ {
+  "id": "hp-kien-an",
+  "name": "Kiến An",
+  "area": "hai-phong",
+  "lat": 20.8233,
+  "lon": 106.6504
+ },
+ {
+  "id": "hp-do-son",
+  "name": "Đồ Sơn",
+  "area": "hai-phong",
+  "lat": 20.7198,
+  "lon": 106.7857
+ },
+ {
+  "id": "hp-duong-kinh",
+  "name": "Dương Kinh",
+  "area": "hai-phong",
+  "lat": 20.7773,
+  "lon": 106.7293
+ },
+ {
+  "id": "hp-an-duong",
+  "name": "An Dương",
+  "area": "hai-phong",
+  "lat": 20.8632,
+  "lon": 106.6128
+ },
+ {
+  "id": "hp-thuy-nguyen",
+  "name": "Thủy Nguyên",
+  "area": "hai-phong",
+  "lat": 20.918,
+  "lon": 106.6748
+ },
+ {
+  "id": "hp-an-lao",
+  "name": "An Lão",
+  "area": "hai-phong",
+  "lat": 20.816,
+  "lon": 106.5817
+ },
+ {
+  "id": "hp-kien-thuy",
+  "name": "Kiến Thụy",
+  "area": "hai-phong",
+  "lat": 20.7508,
+  "lon": 106.6687
+ },
+ {
+  "id": "hp-tien-lang",
+  "name": "Tiên Lãng",
+  "area": "hai-phong",
+  "lat": 20.7288,
+  "lon": 106.5606
+ },
+ {
+  "id": "hp-vinh-bao",
+  "name": "Vĩnh Bảo",
+  "area": "hai-phong",
+  "lat": 20.6871,
+  "lon": 106.4807
+ },
+ {
+  "id": "hp-bach-long-vi",
+  "name": "Bạch Long Vĩ",
+  "area": "hai-phong",
+  "lat": 20.1344,
+  "lon": 107.7301
+ },
+ {
+  "id": "ct-binh-thuy",
+  "name": "Bình Thủy",
+  "area": "can-tho",
+  "lat": 10.0722,
+  "lon": 105.7528
+ },
+ {
+  "id": "ct-cai-rang",
+  "name": "Cái Răng",
+  "area": "can-tho",
+  "lat": 10.0053,
+  "lon": 105.7511
+ },
+ {
+  "id": "ct-o-mon",
+  "name": "Ô Môn",
+  "area": "can-tho",
+  "lat": 10.1093,
+  "lon": 105.6194
+ },
+ {
+  "id": "ct-thot-not",
+  "name": "Thốt Nốt",
+  "area": "can-tho",
+  "lat": 10.2708,
+  "lon": 105.5335
+ },
+ {
+  "id": "ct-phong-dien",
+  "name": "Phong Điền",
+  "area": "can-tho",
+  "lat": 10.0217,
+  "lon": 105.665
+ },
+ {
+  "id": "ct-thoi-lai",
+  "name": "Thới Lai",
+  "area": "can-tho",
+  "lat": 10.0383,
+  "lon": 105.5531
+ },
+ {
+  "id": "ct-co-do",
+  "name": "Cờ Đỏ",
+  "area": "can-tho",
+  "lat": 10.0677,
+  "lon": 105.4095
+ },
+ {
+  "id": "ct-vinh-thanh",
+  "name": "Vĩnh Thạnh",
+  "area": "can-tho",
+  "lat": 10.214,
+  "lon": 105.437
+ },
+ {
+  "id": "hue-phu-xuan",
+  "name": "Phú Xuân",
+  "area": "hue",
+  "lat": 16.4785,
+  "lon": 107.5797
+ },
+ {
+  "id": "hue-huong-thuy",
+  "name": "Hương Thủy",
+  "area": "hue",
+  "lat": 16.4244,
+  "lon": 107.6668
+ },
+ {
+  "id": "hue-huong-tra",
+  "name": "Hương Trà",
+  "area": "hue",
+  "lat": 16.5237,
+  "lon": 107.4759
+ },
+ {
+  "id": "hue-phong-dien",
+  "name": "Phong Điền",
+  "area": "hue",
+  "lat": 16.5819,
+  "lon": 107.3654
+ },
+ {
+  "id": "hue-quang-dien",
+  "name": "Quảng Điền",
+  "area": "hue",
+  "lat": 16.5643,
+  "lon": 107.5503
+ },
+ {
+  "id": "hue-phu-vang",
+  "name": "Phú Vang",
+  "area": "hue",
+  "lat": 16.4139,
+  "lon": 107.776
+ },
+ {
+  "id": "hue-phu-loc",
+  "name": "Phú Lộc",
+  "area": "hue",
+  "lat": 16.2804,
+  "lon": 107.859
+ },
+ {
+  "id": "hue-nam-dong",
+  "name": "Nam Đông",
+  "area": "hue",
+  "lat": 16.1597,
+  "lon": 107.7114
+ },
+ {
+  "id": "hue-a-luoi",
+  "name": "A Lưới",
+  "area": "hue",
+  "lat": 16.2534,
+  "lon": 107.2682
+ }
+]
