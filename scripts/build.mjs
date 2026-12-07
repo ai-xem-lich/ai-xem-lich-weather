@@ -4,6 +4,7 @@
 // không quá 20 request/giây → ở đây gọi TUẦN TỰ, nghỉ 1 s giữa 2 lần.
 import fs from 'fs';
 import path from 'path';
+import { advancePast, mergeToday } from './today.mjs';
 
 const OUT = process.argv[2] || 'out';
 const UA = 'ai-xem-lich-weather/1.0 github.com/ai-xem-lich/ai-xem-lich-weather';
@@ -148,7 +149,9 @@ function daily(json) {
         D: H.map(x => Math.round(x.data.instant.details.wind_from_direction || 0)),
         U: H.map(x => x.data.instant.details.ultraviolet_index_clear_sky == null ? null : round1(x.data.instant.details.ultraviolet_index_clear_sky))
     } : null;
-    return { days: out, now, hourly };
+    // mã giờ 6–18 từng ngày (hôm nay: chỉ phần còn lại) — để gộp loại hình hôm nay với phần đã qua (today.mjs)
+    const codes = Object.fromEntries(Object.entries(days).map(([k, d]) => [k, d.codes]));
+    return { days: out, now, hourly, codes };
 }
 
 async function fetchArea(a) {
@@ -173,7 +176,7 @@ function prevDays(id) {
 }
 
 const now = Date.now(), today = vnDate(now);
-const areas = {}, stat = { 200: 0, 304: 0, err: 0 };
+const areas = {}, stat = { 200: 0, 304: 0, err: 0 }, pastNext = {};
 const t0 = Date.now();
 // 63 khu vực + điểm du lịch có toạ độ riêng (points.json dests[].lat) — cùng 1 vòng, cùng khoá trong areas
 // + điểm QUẬN/HUYỆN CŨ của 8 thành phố (subs.json, sinh bởi make-subs.mjs; user 2026-12-03)
@@ -197,19 +200,21 @@ for (const a of targets) {
                 if (k !== today && v[10] < FULL_DAY_HOURS) continue;
                 days[k] = v.slice(0, 10);
             }
-            // HÔM NAY: MET chỉ có từ giờ hiện tại trở đi → giữ cao nhất/thấp nhất/lượng mưa đã thấy trong ngày
+            // HÔM NAY = phần đã qua (bảng giờ các lượt trước, cộng dồn trong state.json) + phần còn lại của lượt mới — today.mjs
             const o = old[today], n = days[today];
-            // (ẩm / loại hình lấy bản mới; gió, cảm giác, UV giữ mức cao nhất đã thấy)
-            const mx = (x, y) => x == null ? y : y == null ? x : Math.max(x, y);
-            if (o && n) days[today] = [n[0], Math.min(o[1], n[1]), Math.max(o[2], n[2]), Math.max(o[3], n[3]), n[4] || o[4], n[5] ?? o[5],
-                mx(o[6], n[6]), (o[6] ?? -1) > (n[6] ?? -1) ? o[7] : n[7], mx(o[8], n[8]), mx(o[9], n[9])];
-            else if (o && !n) days[today] = o;
+            if (n && r.hourly) {
+                const p = advancePast(state.past?.[a.id], prev?.areas?.[a.id]?.h, Date.parse(r.hourly.t), today, KIND_ORDER);
+                pastNext[a.id] = p;
+                days[today] = mergeToday(n, o, p, r.codes[today] || [], pickIcon, pickKind);
+            } else if (o && !n) days[today] = o;
         }
     } catch (e) {
         stat.err++;
         console.error(`✗ ${a.id}: ${e.message}`);
         days = old;
     }
+    // 304 / lỗi: giữ phần đã qua của hôm nay (bảng giờ cũ vẫn còn nên lượt sau cộng tiếp từ p.end, không trùng)
+    if (!pastNext[a.id] && state.past?.[a.id]?.d === today) pastNext[a.id] = state.past[a.id];
     const keys = Object.keys(days).filter(k => k >= today).sort();
     if (keys.length) {
         // dãy liên tục từ ngày đầu; thiếu ngày giữa chừng thì dừng ở đó
@@ -229,6 +234,7 @@ if (stat.err > total / 2) { console.error(`Lỗi ${stat.err}/${total} khu vực 
 fs.mkdirSync(OUT, { recursive: true });
 const vn = { v: 1, src: SRC, generated: new Date(now).toISOString(), areas };
 fs.writeFileSync(path.join(OUT, 'vn.json'), JSON.stringify(vn));
+state.past = pastNext;
 fs.writeFileSync(path.join(OUT, 'state.json'), JSON.stringify(state));
 fs.writeFileSync(path.join(OUT, '.nojekyll'), '');
 const size = fs.statSync(path.join(OUT, 'vn.json')).size;
